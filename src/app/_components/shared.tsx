@@ -31,10 +31,10 @@ export function Avatar({ size, className = "" }: { size: number; className?: str
 }
 
 export const TAG_TONES = {
-  butter: "bg-butter text-[#5e4613]",
-  blush: "bg-blush text-[#6b3322]",
-  sage: "bg-sage text-[#3f4a1e]",
-  sky: "bg-sky text-[#2c4a47]",
+  butter: "bg-butter text-on-butter",
+  blush: "bg-blush text-on-blush",
+  sage: "bg-sage text-on-sage",
+  sky: "bg-sky text-on-sky",
 } as const;
 
 /** A wavy, slightly uneven underline — drawn, not ruled. */
@@ -52,7 +52,7 @@ export function Squiggle({ className = "" }: { className?: string }) {
   );
 }
 
-const LEVELS = ["#ece1c8", "#dbd9a2", "#b9c27c", "#8f9f55", "#62763a"];
+const LEVELS = ["var(--heat-0)", "var(--heat-1)", "var(--heat-2)", "var(--heat-3)", "var(--heat-4)"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** GitHub-style heatmap of the most recent `weeks` weeks, Sunday-aligned.

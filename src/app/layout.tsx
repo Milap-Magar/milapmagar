@@ -3,6 +3,7 @@ import { Amarante, Lora } from "next/font/google";
 import { EMAIL, profile, socials } from "@/data/profile";
 import { JsonLd } from "@/lib/seo";
 import { absoluteUrl, KEYWORDS, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { THEME_COLOR, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 /* Amarante carries the personality (name, headings); Lora keeps long text readable. */
@@ -73,8 +74,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4ead6",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark },
+  ],
+  colorScheme: "light dark",
 };
 
 /* Site-wide structured data: who this is, and that the site is theirs. Pages add their own. */
@@ -115,7 +119,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    /* The head script sets data-theme before React hydrates, hence suppressHydrationWarning. */
+    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="antialiased">
         {children}
         <JsonLd data={siteJsonLd} />

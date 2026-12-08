@@ -70,7 +70,7 @@ export function NetworkCard() {
       <h2 className={title}>Where to find me</h2>
       <div className="grid-paper relative mt-4 aspect-square w-full overflow-hidden rounded-md border border-line-strong">
         <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <g stroke="#9b8468" strokeWidth="1.2" strokeDasharray="4 3" fill="none">
+          <g className="stroke-fg-3" strokeWidth="1.2" strokeDasharray="4 3" fill="none">
             {COLS.map((x) => (
               <g key={x}>
                 <path d={`M${x} 29 Q ${(x + 50) / 2} ${x === 50 ? 32 : 36}, 50 37`} vectorEffect="non-scaling-stroke" />
@@ -124,25 +124,25 @@ export function JourneyCard() {
       </div>
       <svg viewBox={`0 0 ${W} ${H + 24}`} className="mt-3 w-full" role="img" aria-label="Career journey from 2022 to now">
         {pts.map((p) => (
-          <line key={p.year} x1={p.x} x2={p.x} y1={10} y2={H} stroke="#e4d5b7" strokeDasharray="2 4" />
+          <line key={p.year} x1={p.x} x2={p.x} y1={10} y2={H} className="stroke-line-strong" strokeDasharray="2 4" />
         ))}
-        <path d={`${path} L${pts.at(-1)!.x},${H} L${pts[0].x},${H} Z`} fill="#efd9a0" fillOpacity="0.35" />
-        <path d={path} fill="none" stroke="#b5623a" strokeWidth="2" strokeLinecap="round" />
+        <path d={`${path} L${pts.at(-1)!.x},${H} L${pts[0].x},${H} Z`} className="fill-accent" fillOpacity="0.1" />
+        <path d={path} fill="none" className="stroke-accent" strokeWidth="2" strokeLinecap="round" />
         {pts.map((p) => (
           <g key={p.year}>
-            <circle cx={p.x} cy={p.y} r="5" fill="#fbf5e8" stroke="#b5623a" strokeWidth="2" />
+            <circle cx={p.x} cy={p.y} r="5" className="fill-card stroke-accent" strokeWidth="2" />
             <text
               x={p.x}
               y={p.y - 12}
               textAnchor="middle"
               fontSize="11"
               fontStyle="italic"
-              fill="#6a5541"
+              className="fill-fg-2"
               fontFamily="var(--font-lora)"
             >
               {p.label}
             </text>
-            <text x={p.x} y={H + 18} textAnchor="middle" fontSize="12" fill="#9b8468" fontFamily="var(--font-amarante)">
+            <text x={p.x} y={H + 18} textAnchor="middle" fontSize="12" className="fill-fg-3" fontFamily="var(--font-amarante)">
               {p.year}
             </text>
           </g>
@@ -198,10 +198,10 @@ export function ToolboxCard() {
 /** A sticky note, not a card. */
 export function QuoteCard() {
   return (
-    <figure className="relative mx-2 rotate-[1.2deg] bg-butter px-6 pb-6 pt-8 shadow-[2px_6px_0_rgba(158,125,70,0.18)]">
-      <span className="tape -top-3 left-1/2 -translate-x-1/2 -rotate-3 bg-[rgba(251,245,232,0.7)]" />
-      <blockquote className="font-display text-[1.4rem] leading-snug text-[#4a3a1c]">“{quote}”</blockquote>
-      <figcaption className="mt-5 text-right italic text-[#6f5a30]">— a note on my monitor</figcaption>
+    <figure className="relative mx-2 rotate-[1.2deg] bg-butter px-6 pb-6 pt-8 shadow-[2px_6px_0_var(--shadow-soft)]">
+      <span className="tape -top-3 left-1/2 -translate-x-1/2 -rotate-3 bg-(--tape-pale)" />
+      <blockquote className="font-display text-[1.4rem] leading-snug text-on-butter">“{quote}”</blockquote>
+      <figcaption className="mt-5 text-right italic text-on-butter/75">— a note on my monitor</figcaption>
     </figure>
   );
 }

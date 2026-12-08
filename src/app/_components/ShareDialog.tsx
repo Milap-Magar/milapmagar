@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { QRCodeCanvas, QRCodeSVG } from "qrcode.react";
 import { BadgeCheck, Check, Copy, CreditCard, Download, Ellipsis, MapPin, Network, ScanLine } from "lucide-react";
 import { profile } from "@/data/profile";
@@ -10,10 +10,15 @@ import Modal from "./Modal";
 import { Avatar, ContributionGrid } from "./shared";
 import { FacebookIcon, GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon, XIcon } from "./BrandIcons";
 
+const noopSubscribe = () => () => {};
+
+/** The origin the visitor is actually on; the canonical URL during server render and hydration. */
 function useShareUrl() {
-  const [url, setUrl] = useState(SITE_URL);
-  useEffect(() => setUrl(window.location.origin), []);
-  return url;
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => window.location.origin,
+    () => SITE_URL,
+  );
 }
 
 function Logo({ className = "" }: { className?: string }) {
@@ -97,6 +102,10 @@ function ProfileCard({ days, url }: { days: ContributionDay[]; url: string }) {
   );
 }
 
+/* The code stays ink-on-paper in both themes: scanners want dark modules on a light ground. */
+const QR_INK = "#262335";
+const QR_PAPER = "#fffdf9";
+
 function QrPanel({ url }: { url: string }) {
   const canvasWrap = useRef<HTMLDivElement>(null);
 
@@ -111,12 +120,15 @@ function QrPanel({ url }: { url: string }) {
 
   return (
     <div className="flex flex-col items-center grid-paper rounded-xl border border-line-strong px-4 py-7">
-      <div className="rotate-[-1.5deg] rounded-lg border border-line-strong bg-card p-4 shadow-[3px_4px_0_var(--line)]">
-        <QRCodeSVG value={url} size={196} level="H" marginSize={0} fgColor="#3e3023" bgColor="#fbf5e8" />
+      <div
+        className="rotate-[-1.5deg] rounded-lg border border-line-strong p-4 shadow-[3px_4px_0_var(--shadow-hard)]"
+        style={{ background: QR_PAPER }}
+      >
+        <QRCodeSVG value={url} size={196} level="H" marginSize={0} fgColor={QR_INK} bgColor={QR_PAPER} />
       </div>
       {/* high-res copy used only for the PNG download */}
       <div ref={canvasWrap} className="hidden">
-        <QRCodeCanvas value={url} size={1024} level="H" marginSize={4} fgColor="#3e3023" bgColor="#fbf5e8" />
+        <QRCodeCanvas value={url} size={1024} level="H" marginSize={4} fgColor={QR_INK} bgColor={QR_PAPER} />
       </div>
       <p className="mt-5 font-display text-xl text-fg">{profile.name}</p>
       <p className="text-sm italic text-fg-3">point a camera here</p>
@@ -151,19 +163,19 @@ export default function ShareDialog({
       label: "Whatsapp",
       href: `https://wa.me/?text=${enc(`${text} ${url}`)}`,
       Icon: WhatsappIcon,
-      className: "bg-sage text-[#3f4a1e] hover:brightness-95",
+      className: "bg-sage text-on-sage hover:brightness-95",
     },
     {
       label: "Linkedin",
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`,
       Icon: LinkedinIcon,
-      className: "bg-sky text-[#2c4a47] hover:brightness-95",
+      className: "bg-sky text-on-sky hover:brightness-95",
     },
     {
       label: "X(Twitter)",
       href: `https://x.com/intent/post?text=${enc(text)}&url=${enc(url)}`,
       Icon: XIcon,
-      className: "bg-blush text-[#6b3322] hover:brightness-95",
+      className: "bg-blush text-on-blush hover:brightness-95",
     },
   ];
 
@@ -205,7 +217,7 @@ export default function ShareDialog({
             aria-selected={tab === key}
             onClick={() => setTab(key)}
             className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium transition-all ${
-              tab === key ? "bg-card text-fg shadow-[2px_2px_0_var(--line)]" : "text-fg-3 hover:text-fg-2"
+              tab === key ? "bg-card text-fg shadow-[2px_2px_0_var(--shadow-hard)]" : "text-fg-3 hover:text-fg-2"
             }`}
           >
             <Icon className="h-4 w-4" /> {label}
