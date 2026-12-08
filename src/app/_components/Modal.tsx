@@ -20,7 +20,9 @@ export default function Modal({
   const panel = useRef<HTMLDivElement>(null);
   // keep the latest handler without re-running the open/close effect on every render
   const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+  useEffect(() => {
+    closeRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -52,7 +54,7 @@ export default function Modal({
             type="button"
             aria-label="Close dialog"
             onClick={onClose}
-            className="absolute inset-0 cursor-default bg-[#3e3023]/35 backdrop-blur-[2px]"
+            className="absolute inset-0 cursor-default bg-(--scrim) backdrop-blur-[2px]"
           />
           <motion.div
             ref={panel}
@@ -60,7 +62,7 @@ export default function Modal({
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className={`relative max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl border border-line-strong bg-card p-5 shadow-[4px_6px_0_rgba(62,48,35,0.12)] outline-none sm:mx-4 sm:rounded-2xl sm:p-6 ${className}`}
+            className={`relative max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl border border-line-strong bg-card p-5 shadow-[4px_6px_0_var(--shadow-soft)] outline-none sm:mx-4 sm:rounded-2xl sm:p-6 ${className}`}
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}

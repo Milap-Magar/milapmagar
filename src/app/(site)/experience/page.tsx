@@ -22,11 +22,11 @@ const TYPE_LABEL: Record<(typeof experience)[number]["type"], string> = {
   education: "Education",
 };
 const TYPE_TONE: Record<(typeof experience)[number]["type"], string> = {
-  "full-time": "bg-butter text-[#5e4613]",
-  freelance: "bg-blush text-[#6b3322]",
-  contract: "bg-sky text-[#2c4a47]",
-  internship: "bg-sage text-[#3f4a1e]",
-  education: "bg-sage text-[#3f4a1e]",
+  "full-time": "bg-butter text-on-butter",
+  freelance: "bg-blush text-on-blush",
+  contract: "bg-sky text-on-sky",
+  internship: "bg-sage text-on-sage",
+  education: "bg-sage text-on-sage",
 };
 
 export default function ExperiencePage() {

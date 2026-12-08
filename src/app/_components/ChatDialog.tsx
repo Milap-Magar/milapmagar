@@ -48,7 +48,7 @@ export default function ChatDialog({ open, onClose }: { open: boolean; onClose: 
       {status === "sent" ? (
         <div className="flex flex-col items-center py-8 text-center">
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-sage">
-            <Check className="h-6 w-6 text-[#3f4a1e]" />
+            <Check className="h-6 w-6 text-on-sage" />
           </span>
           <p className="mt-4 font-display text-2xl">Got it, thank you.</p>
           <p className="mt-1 text-sm text-fg-2">I usually reply within a day.</p>
@@ -66,7 +66,7 @@ export default function ChatDialog({ open, onClose }: { open: boolean; onClose: 
             <input name="email" type="email" required placeholder="you@company.com" className={field} autoComplete="email" />
             <textarea name="message" required rows={4} placeholder="Your message" className={`${field} resize-none`} />
             <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-            {status === "error" && <p className="text-sm text-[#a3372a]">{error}</p>}
+            {status === "error" && <p className="text-sm text-danger">{error}</p>}
             <button
               type="submit"
               disabled={status === "sending"}

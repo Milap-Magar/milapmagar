@@ -64,7 +64,7 @@ export default function ProjectCard({
             priority={priority}
             className="aspect-[16/10] w-full rounded-[3px] object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]"
           />
-          <span className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1 rounded-md border border-line-strong bg-card/95 px-2 py-1 text-xs text-fg-2 opacity-0 shadow-[2px_2px_0_var(--line)] transition-opacity group-hover:opacity-100">
+          <span className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1 rounded-md border border-line-strong bg-card/95 px-2 py-1 text-xs text-fg-2 opacity-0 shadow-[2px_2px_0_var(--shadow-hard)] transition-opacity group-hover:opacity-100">
             <Maximize2 className="h-3 w-3" /> full size
           </span>
         </button>
@@ -133,7 +133,7 @@ export default function ProjectCard({
             href={project.url}
             target="_blank"
             rel="noreferrer"
-            className="flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 font-display text-lg text-on-accent shadow-[3px_4px_0_#e3c6ae] transition-all hover:bg-accent-hover active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+            className="flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 font-display text-lg text-on-accent shadow-[3px_4px_0_var(--accent-shadow)] transition-all hover:bg-accent-hover active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
           >
             {cta} <ArrowUpRight className="h-4 w-4" />
           </a>

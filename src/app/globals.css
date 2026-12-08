@@ -1,24 +1,102 @@
 @import "tailwindcss";
 
-/* Light only. Cream paper, warm brown ink, one terracotta accent —
-   no blacks, no cool greys, no gradients pretending to be glass. */
+/* The `dark:` variant follows the theme the visitor picked, not just the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* The desktop sidebar never scrolls; it sheds detail as the window gets shorter instead.
+   hNNN applies in the two-pane layout (1024px and wider) when the viewport is under NNN px tall.
+   Keep them in this order: each shorter step has to override the one before it. */
+@custom-variant h920 (@media (min-width: 64rem) and (max-height: 919.98px));
+@custom-variant h810 (@media (min-width: 64rem) and (max-height: 809.98px));
+@custom-variant h700 (@media (min-width: 64rem) and (max-height: 699.98px));
+@custom-variant h620 (@media (min-width: 64rem) and (max-height: 619.98px));
+@custom-variant h480 (@media (min-width: 64rem) and (max-height: 479.98px));
+
+/* Stationery: oat paper, indigo fountain-pen ink, one vermilion stamp for an accent.
+   The pastels (butter, blush, sage, sky) are highlighter tints; each has an "on" ink that reads on it. */
 :root {
-  --bg: #f4ead6;
-  --card: #fbf5e8;
-  --paper-2: #efe3c9;
-  --fg: #3e3023;
-  --fg-2: #6a5541;
-  --fg-3: #9b8468;
-  --line: #e4d5b7;
-  --line-strong: #cfb993;
-  --accent: #b5623a;
-  --accent-hover: #a2552f;
-  --on-accent: #fbf5e8;
-  --butter: #f1dc9a;
-  --blush: #efc6b4;
-  --sage: #d3dab0;
-  --sky: #cadbd6;
+  --bg: #f7f3ec;
+  --card: #fffdf9;
+  --paper-2: #efe9df;
+  --fg: #262335;
+  --fg-2: #55516a;
+  --fg-3: #6c6780;
+  --line: #e6dfd3;
+  --line-strong: #cdc4b5;
+  --accent: #bc4226;
+  --accent-hover: #a5371e;
+  --on-accent: #fffaf5;
+  --accent-shadow: #f1c9bb;
+  --danger: #b3261e;
+  --butter: #f6e2a3;
+  --on-butter: #5a4410;
+  --blush: #f7cfc0;
+  --on-blush: #6e2f1e;
+  --sage: #d2dfb9;
+  --on-sage: #36481f;
+  --sky: #cbd8f0;
+  --on-sky: #27406b;
+  /* contribution heatmap, empty → busiest */
+  --heat-0: #ebe5d9;
+  --heat-1: #d3e2b6;
+  --heat-2: #a9c986;
+  --heat-3: #77a658;
+  --heat-4: #447a3a;
+  --grid-bg: #fbf8f2;
+  --grid-line: #ebe4d7;
+  --shadow-hard: var(--line);
+  --shadow-soft: rgba(38, 35, 53, 0.12);
+  --scrim: rgba(38, 35, 53, 0.38);
+  --tape: rgba(246, 226, 163, 0.78);
+  --tape-pale: rgba(255, 253, 249, 0.72);
+  --tape-edge: rgba(255, 255, 255, 0.5);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .28 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-blend: multiply;
+  --grain-opacity: 0.35;
   color-scheme: light;
+}
+
+/* Same desk with the lamp off: ink-dark paper, warm chalk text, the stamp glowing coral.
+   Pastels drop to deep tints and their "on" inks become the pastel itself. */
+:root[data-theme="dark"] {
+  --bg: #16151d;
+  --card: #1f1e29;
+  --paper-2: #292735;
+  --fg: #ede8de;
+  --fg-2: #bcb7c6;
+  --fg-3: #918ca2;
+  --line: #2f2d3d;
+  --line-strong: #474459;
+  --accent: #ff8f6b;
+  --accent-hover: #ffa588;
+  --on-accent: #24120b;
+  --accent-shadow: #6e3322;
+  --danger: #ff9d8f;
+  --butter: #3f3720;
+  --on-butter: #f2dc92;
+  --blush: #482b24;
+  --on-blush: #f6c3b1;
+  --sage: #2e3a24;
+  --on-sage: #cbdfa9;
+  --sky: #26334d;
+  --on-sky: #bfd0f2;
+  --heat-0: #2a2836;
+  --heat-1: #2c4631;
+  --heat-2: #3a6b42;
+  --heat-3: #549a58;
+  --heat-4: #86d080;
+  --grid-bg: #1b1a24;
+  --grid-line: #282633;
+  --shadow-hard: #0c0b11;
+  --shadow-soft: rgba(0, 0, 0, 0.45);
+  --scrim: rgba(8, 7, 12, 0.62);
+  --tape: rgba(242, 220, 146, 0.3);
+  --tape-pale: rgba(237, 232, 222, 0.22);
+  --tape-edge: rgba(255, 255, 255, 0.14);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .82 0 0 0 0 .9 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-blend: screen;
+  --grain-opacity: 0.4;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -33,10 +111,15 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
   --color-butter: var(--butter);
+  --color-on-butter: var(--on-butter);
   --color-blush: var(--blush);
+  --color-on-blush: var(--on-blush);
   --color-sage: var(--sage);
+  --color-on-sage: var(--on-sage);
   --color-sky: var(--sky);
+  --color-on-sky: var(--on-sky);
   --font-display: var(--font-amarante), Georgia, serif;
   --font-sans: var(--font-lora), Georgia, serif;
 }
@@ -55,9 +138,9 @@ body::after {
   inset: 0;
   z-index: 100;
   pointer-events: none;
-  opacity: 0.35;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  background-image: var(--grain);
 }
 
 ::selection {
@@ -65,49 +148,58 @@ body::after {
   color: var(--on-accent);
 }
 
-/* Printed-card feel: flat fill, hairline edge, a hard offset shadow like
-   paper lifted off the desk rather than a soft floating blur. */
-.card {
-  background: var(--card);
-  border: 1px solid var(--line-strong);
-  border-radius: 14px;
-  box-shadow: 3px 4px 0 var(--line);
+/* In the components layer so a utility on the same element (e.g. a different tape colour) wins. */
+@layer components {
+  /* Printed-card feel: flat fill, hairline edge, a hard offset shadow like
+     paper lifted off the desk rather than a soft floating blur. */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    box-shadow: 3px 4px 0 var(--shadow-hard);
+  }
+
+  /* strip of masking tape across a screenshot corner */
+  .tape {
+    position: absolute;
+    z-index: 1;
+    width: 74px;
+    height: 22px;
+    background: var(--tape);
+    border-left: 2px dotted var(--tape-edge);
+    border-right: 2px dotted var(--tape-edge);
+    box-shadow: 0 1px 2px var(--shadow-soft);
+  }
+
+  .scroll-quiet {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .scroll-quiet:hover {
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  .grid-paper {
+    background-color: var(--grid-bg);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* lined notebook paper for the sticky note */
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 31px,
+      color-mix(in srgb, var(--accent) 18%, transparent) 31px 32px
+    );
+    background-position: 0 14px;
+  }
 }
 
-/* strip of masking tape across a screenshot corner */
-.tape {
-  position: absolute;
-  z-index: 1;
-  width: 74px;
-  height: 22px;
-  background: rgba(241, 220, 154, 0.75);
-  border-left: 2px dotted rgba(255, 255, 255, 0.5);
-  border-right: 2px dotted rgba(255, 255, 255, 0.5);
-  box-shadow: 0 1px 2px rgba(62, 48, 35, 0.12);
-}
-
-.scroll-quiet {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
-}
-.scroll-quiet:hover {
-  scrollbar-color: var(--line-strong) transparent;
-}
-
-.grid-paper {
-  background-color: #fbf6ea;
-  background-image:
-    linear-gradient(#ecdfc3 1px, transparent 1px),
-    linear-gradient(90deg, #ecdfc3 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-/* lined notebook paper for the sticky note */
-.ruled {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0 31px,
-    rgba(181, 98, 58, 0.18) 31px 32px
-  );
-  background-position: 0 14px;
+/* Switching themes cross-fades the whole page (see ThemeToggle); keep it quick. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
 }

@@ -49,11 +49,12 @@ export const journey = [
   { year: "Now", label: "Shelfmallow", level: 0.95 },
 ];
 
-/** How the work splits — used by the "Where my hours go" card. Sums to 100. */
+/** How the work splits — used by the "Where my hours go" card. Sums to 100.
+    Colors are theme tokens from globals.css so the bar follows light and dark mode. */
 export const craftSplit = [
-  { label: "Design", value: 30, color: "#efd9a0" },
-  { label: "Frontend", value: 45, color: "#e8c3ad" },
-  { label: "Backend", value: 25, color: "#cfd6ad" },
+  { label: "Design", value: 30, color: "var(--butter)" },
+  { label: "Frontend", value: 45, color: "var(--blush)" },
+  { label: "Backend", value: 25, color: "var(--sage)" },
 ];
 
 export const toolbox = [

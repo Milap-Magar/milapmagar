@@ -21,7 +21,7 @@ export default function NotFound() {
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <Link
             href="/"
-            className="flex h-11 items-center gap-2 rounded-xl bg-accent px-4 font-display text-lg text-on-accent shadow-[3px_4px_0_#e3c6ae] transition-all hover:bg-accent-hover active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+            className="flex h-11 items-center gap-2 rounded-xl bg-accent px-4 font-display text-lg text-on-accent shadow-[3px_4px_0_var(--accent-shadow)] transition-all hover:bg-accent-hover active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
           >
             <ArrowLeft className="h-4 w-4" /> Back home
           </Link>
